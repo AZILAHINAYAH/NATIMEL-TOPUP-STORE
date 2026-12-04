@@ -1,0 +1,1772 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NaTiMel TopUp — Platform Top-Up Diamond & Voucher All Games Skala Enterprise</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            plum: {
+              850: '#241338',
+              900: '#1c0f2e',
+              925: '#150a24',
+              950: '#0d0617',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom Scrollbar with Pink-to-Purple Gradient */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(28, 15, 46, 0.65);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #ec4899, #8b5cf6);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: linear-gradient(180deg, #f472b6, #a855f7);
+    }
+
+    @keyframes pulsePinkPurple {
+      0%, 100% { box-shadow: 0 0 18px rgba(236, 72, 153, 0.3); }
+      50% { box-shadow: 0 0 32px rgba(168, 85, 247, 0.6); }
+    }
+    .animate-pulse-glow {
+      animation: pulsePinkPurple 2.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-plum-950 via-[#190c2c] to-[#120824] text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-pink-500 selection:text-white">
+
+  <!-- ===================================================================== -->
+  <!-- TOP HEADER & GLOBAL TELEMETRY STATUS BAR                              -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-plum-900/90 backdrop-blur-md border-b border-fuchsia-500/20 shadow-xl shadow-purple-950/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 gap-3">
+
+        <!-- Brand & Team Identity (Naya • Tiara • Amel) -->
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-pink-500 via-fuchsia-500 to-purple-600 flex items-center justify-center shadow-lg shadow-pink-500/30 shrink-0">
+            <i data-lucide="gem" class="w-6 h-6 text-white"></i>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white">
+                NaTiMel <span class="bg-gradient-to-r from-pink-400 via-fuchsia-300 to-purple-400 bg-clip-text text-transparent">TopUp</span>
+              </h1>
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-gradient-to-r from-pink-500/20 to-purple-500/20 text-pink-200 border border-pink-400/30">
+                <i data-lucide="sparkles" class="w-3 h-3 text-pink-300"></i>
+                Tim Naya • Tiara • Amel
+              </span>
+            </div>
+            <p class="text-xs text-purple-200/70 mt-0.5">Platform Top-Up Diamond & Voucher All Games Skala Enterprise</p>
+          </div>
+        </div>
+
+        <!-- Global Live Infrastructure Telemetry Pill -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3 bg-plum-950/90 border border-purple-500/25 px-3.5 py-2 rounded-xl text-xs">
+          <div class="flex items-center gap-1.5">
+            <span id="global-status-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span class="text-purple-200/70">Server:</span>
+            <span id="global-status-text" class="font-bold text-emerald-400">ONLINE • OPTIMAL</span>
+          </div>
+          <span class="text-purple-700/60">|</span>
+          <div class="flex items-center gap-1.5">
+            <i data-lucide="gamepad-2" class="w-3.5 h-3.5 text-pink-400"></i>
+            <span id="global-users-badge" class="font-mono font-semibold text-white">250 Gamer</span>
+          </div>
+          <span class="text-purple-700/60">|</span>
+          <div class="flex items-center gap-1.5">
+            <i data-lucide="server" class="w-3.5 h-3.5 text-purple-400"></i>
+            <span id="global-arch-badge" class="font-medium text-purple-100">Monolitik Dasar</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 MAIN NAVIGATION TABS -->
+      <nav class="flex space-x-1 overflow-x-auto pb-0 pt-1" aria-label="Tabs">
+        <button onclick="switchTab('tab-topup')" id="btn-tab-topup"
+          class="tab-btn flex items-center gap-2 px-4 py-3 text-sm font-semibold border-b-2 border-pink-400 text-pink-300 whitespace-nowrap transition-all">
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+          <span>1. Simulasi Top-Up & Checkout</span>
+        </button>
+
+        <button onclick="switchTab('tab-scalability')" id="btn-tab-scalability"
+          class="tab-btn flex items-center gap-2 px-4 py-3 text-sm font-medium border-b-2 border-transparent text-purple-200/70 hover:text-white hover:border-purple-500/40 whitespace-nowrap transition-all">
+          <i data-lucide="activity" class="w-4 h-4"></i>
+          <span>2. Simulasi Lonjakan User & Solusi</span>
+          <span id="tab-alert-badge" class="hidden px-1.5 py-0.5 text-[10px] font-bold bg-rose-500 text-white rounded-full animate-bounce">!</span>
+        </button>
+
+        <button onclick="switchTab('tab-architecture')" id="btn-tab-architecture"
+          class="tab-btn flex items-center gap-2 px-4 py-3 text-sm font-medium border-b-2 border-transparent text-purple-200/70 hover:text-white hover:border-purple-500/40 whitespace-nowrap transition-all">
+          <i data-lucide="network" class="w-4 h-4"></i>
+          <span>3. Arsitektur Sistem & Alur Data</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN CONTENT CONTAINER                                                -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- =================================================================== -->
+    <!-- TAB 1: SIMULASI TOP-UP & CHECKOUT (ALL GAMES STOREFRONT)            -->
+    <!-- =================================================================== -->
+    <section id="tab-topup" class="tab-content space-y-6">
+
+      <!-- Presenter Guide Banner -->
+      <div class="bg-gradient-to-r from-pink-950/75 via-purple-950/80 to-plum-900 border border-pink-400/25 rounded-2xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-lg shadow-purple-950/40">
+        <div class="flex items-start gap-3">
+          <div class="p-2.5 bg-gradient-to-br from-pink-500/25 to-purple-500/25 border border-pink-400/30 rounded-xl text-pink-300 shrink-0">
+            <i data-lucide="video" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h2 class="text-sm font-bold text-white">Skenario Demo 1 — Transaksi Top-Up & Simulasi API Stakeholder</h2>
+            <p class="text-xs text-purple-100/80 mt-0.5 leading-relaxed">
+              Pilih game, masukkan <strong>User ID & Server ID</strong> akun game, pilih nominal Diamond/UC/VP, tentukan metode pembayaran, lalu klik <strong>Proses Top-Up Sekarang</strong> untuk mensimulasikan komunikasi Payment Gateway & Inject Server Publisher.
+            </p>
+          </div>
+        </div>
+        <button onclick="openCodeModal()" class="shrink-0 inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-pink-600/30 to-purple-600/30 hover:from-pink-600/50 hover:to-purple-600/50 border border-pink-400/40 text-xs font-semibold text-pink-200 transition-all shadow">
+          <i data-lucide="code-2" class="w-4 h-4 text-pink-300"></i>
+          <span>Lihat Simulasi Payload & Kode</span>
+        </button>
+      </div>
+
+      <!-- Dynamic Server Overload Warning inside Storefront -->
+      <div id="storefront-overload-banner" class="hidden bg-rose-950/85 border border-rose-500/50 rounded-2xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <i data-lucide="alert-triangle" class="w-6 h-6 text-rose-400 shrink-0"></i>
+          <div>
+            <h3 class="text-sm font-bold text-rose-200">Lonjakan Event Skin Terdeteksi! Server Dalam Kondisi Overload</h3>
+            <p class="text-xs text-rose-300">Arsitektur Monolitik sedang kewalahan menangani ribuan gamer bersamaan. Percobaan top-up berpotensi gagal (<strong>504 Gateway Timeout / Inject Pending</strong>).</p>
+          </div>
+        </div>
+        <button onclick="switchTab('tab-scalability')" class="shrink-0 px-3.5 py-2 bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold rounded-xl transition">
+          Buka Tab 2 (Solusi)
+        </button>
+      </div>
+
+      <!-- 2-Column Storefront Layout -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- LEFT COLUMN: Player ID Input + Game Category Filter + Diamond Catalog (8 Cols) -->
+        <div class="lg:col-span-8 space-y-5">
+
+          <!-- Step A: Player Account ID Input Card -->
+          <div class="bg-plum-900/85 border border-purple-500/25 rounded-2xl p-4 sm:p-5 space-y-3 shadow-lg">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                <span class="w-6 h-6 rounded-lg bg-gradient-to-br from-pink-500/30 to-purple-500/30 border border-pink-400/30 text-pink-300 font-mono text-xs flex items-center justify-center font-bold">1</span>
+                Data Akun Tujuan (Player Target ID)
+              </h3>
+              <span class="text-[11px] text-emerald-400 flex items-center gap-1 font-medium">
+                <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                Auto-Lookup Nickname Aktif
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+              <div class="sm:col-span-5">
+                <label class="block text-[11px] font-medium text-purple-200/75 mb-1">User ID / Riot ID / UID</label>
+                <input id="input-user-id" type="text" value="849201742" oninput="updatePlayerPreview()"
+                  placeholder="Contoh: 849201742"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-plum-950 border border-purple-500/30 focus:border-pink-400 focus:outline-none text-xs font-mono text-white">
+              </div>
+              <div class="sm:col-span-3">
+                <label class="block text-[11px] font-medium text-purple-200/75 mb-1">Zone / Server ID</label>
+                <input id="input-zone-id" type="text" value="2024" oninput="updatePlayerPreview()"
+                  placeholder="2024 / ASIA"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-plum-950 border border-purple-500/30 focus:border-pink-400 focus:outline-none text-xs font-mono text-white">
+              </div>
+              <div class="sm:col-span-4 flex flex-col justify-end">
+                <div class="px-3.5 py-2.5 rounded-xl bg-plum-950/90 border border-pink-500/25 flex items-center justify-between">
+                  <div>
+                    <div class="text-[10px] text-purple-300/70 uppercase font-semibold">Nickname Terdeteksi</div>
+                    <div id="player-nickname-preview" class="text-xs font-bold text-pink-300 font-mono">NTM_ProGamer#2024</div>
+                  </div>
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step B: Game Category Filter Tabs -->
+          <div class="space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                <span class="w-6 h-6 rounded-lg bg-gradient-to-br from-pink-500/30 to-purple-500/30 border border-purple-400/30 text-purple-300 font-mono text-xs flex items-center justify-center font-bold">2</span>
+                Pilih Game & Nominal Top-Up
+              </h3>
+              <span id="catalog-count-label" class="text-xs text-purple-200/70">Menampilkan 11 Paket Top-Up</span>
+            </div>
+
+            <!-- Filter Pills -->
+            <div id="game-filter-bar" class="flex flex-wrap gap-2">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Step C: Product Grid -->
+          <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: Cart & Stakeholder Payment Gateway Panel (4 Cols) -->
+        <div class="lg:col-span-4 bg-plum-900/90 border border-fuchsia-500/25 rounded-2xl p-5 shadow-2xl sticky top-28 space-y-5">
+          <div class="flex items-center justify-between border-b border-purple-500/20 pb-3">
+            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+              <i data-lucide="shopping-bag" class="w-4 h-4 text-pink-400"></i>
+              Ringkasan Order Top-Up
+            </h3>
+            <span id="cart-count-badge" class="px-2.5 py-0.5 text-xs font-bold bg-gradient-to-r from-pink-500/25 to-purple-500/25 text-pink-200 border border-pink-400/30 rounded-full">0 Item</span>
+          </div>
+
+          <!-- Target Account Summary Pill -->
+          <div class="p-3 rounded-xl bg-plum-950 border border-purple-500/25 flex items-center justify-between text-xs">
+            <span class="text-purple-200/75">Target ID:</span>
+            <span id="summary-target-id" class="font-mono font-bold text-pink-300">849201742 (2024)</span>
+          </div>
+
+          <!-- Cart Items List -->
+          <div id="cart-items-container" class="space-y-2.5 max-h-56 overflow-y-auto pr-1">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Payment Gateway Channel Selection -->
+          <div class="space-y-2 pt-2 border-t border-purple-500/20">
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-purple-200/75">
+              Metode Pembayaran (Simulasi Gateway)
+            </label>
+            <div class="grid grid-cols-1 gap-2" id="payment-methods">
+
+              <label class="payment-option flex items-center justify-between p-2.5 rounded-xl border border-pink-400 bg-gradient-to-r from-pink-500/15 to-purple-500/15 cursor-pointer transition-all">
+                <div class="flex items-center gap-2.5">
+                  <input type="radio" name="payment_method" value="QRIS_INSTAN" checked class="accent-pink-500" onchange="selectPaymentMethod(this.value)">
+                  <div>
+                    <div class="text-xs font-bold text-white">QRIS Instan (All E-Wallet/Bank)</div>
+                    <div class="text-[10px] text-purple-200/70">Otomatis Cek • Biaya Admin Rp 1.000</div>
+                  </div>
+                </div>
+                <i data-lucide="qr-code" class="w-4 h-4 text-pink-400"></i>
+              </label>
+
+              <label class="payment-option flex items-center justify-between p-2.5 rounded-xl border border-purple-500/20 bg-plum-950/70 hover:border-pink-400/40 cursor-pointer transition-all">
+                <div class="flex items-center gap-2.5">
+                  <input type="radio" name="payment_method" value="VA_BANK" class="accent-pink-500" onchange="selectPaymentMethod(this.value)">
+                  <div>
+                    <div class="text-xs font-bold text-white">Virtual Account (BCA / BRI / Mandiri)</div>
+                    <div class="text-[10px] text-purple-200/70">Webhook Real-time • Biaya Admin Rp 2.500</div>
+                  </div>
+                </div>
+                <i data-lucide="landmark" class="w-4 h-4 text-purple-400"></i>
+              </label>
+
+              <label class="payment-option flex items-center justify-between p-2.5 rounded-xl border border-purple-500/20 bg-plum-950/70 hover:border-pink-400/40 cursor-pointer transition-all">
+                <div class="flex items-center gap-2.5">
+                  <input type="radio" name="payment_method" value="EWALLET" class="accent-pink-500" onchange="selectPaymentMethod(this.value)">
+                  <div>
+                    <div class="text-xs font-bold text-white">E-Wallet (GoPay / DANA / OVO)</div>
+                    <div class="text-[10px] text-purple-200/70">Direct Token API • Biaya Admin Rp 1.500</div>
+                  </div>
+                </div>
+                <i data-lucide="wallet" class="w-4 h-4 text-fuchsia-400"></i>
+              </label>
+
+              <label class="payment-option flex items-center justify-between p-2.5 rounded-xl border border-purple-500/20 bg-plum-950/70 hover:border-pink-400/40 cursor-pointer transition-all">
+                <div class="flex items-center gap-2.5">
+                  <input type="radio" name="payment_method" value="PULSA_CARRIER" class="accent-pink-500" onchange="selectPaymentMethod(this.value)">
+                  <div>
+                    <div class="text-xs font-bold text-white">Potong Pulsa (Telkomsel / XL)</div>
+                    <div class="text-[10px] text-purple-200/70">Carrier Billing • Biaya Admin Rp 3.000</div>
+                  </div>
+                </div>
+                <i data-lucide="smartphone" class="w-4 h-4 text-amber-400"></i>
+              </label>
+
+            </div>
+          </div>
+
+          <!-- Billing Summary -->
+          <div class="space-y-1.5 pt-3 border-t border-purple-500/20 text-xs">
+            <div class="flex justify-between text-purple-200/75">
+              <span>Harga Paket Diamond/Voucher</span>
+              <span id="cart-subtotal" class="font-mono text-white">Rp 0</span>
+            </div>
+            <div class="flex justify-between text-purple-200/75">
+              <span>Biaya Layanan Gateway</span>
+              <span id="cart-fee" class="font-mono text-white">Rp 0</span>
+            </div>
+            <div class="flex justify-between text-sm font-extrabold text-white pt-2 border-t border-purple-500/20">
+              <span>Total Bayar</span>
+              <span id="cart-total" class="font-mono text-pink-400">Rp 0</span>
+            </div>
+          </div>
+
+          <!-- Primary CTA Button -->
+          <button id="btn-checkout" onclick="startTopupSimulation()" disabled
+            class="w-full py-3 px-4 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-pink-500 via-fuchsia-500 to-purple-600 hover:from-pink-400 hover:via-fuchsia-400 hover:to-purple-500 disabled:from-plum-850 disabled:to-plum-850 disabled:text-purple-400/50 disabled:cursor-not-allowed shadow-lg shadow-pink-500/25 transition-all flex items-center justify-center gap-2">
+            <i data-lucide="zap" class="w-4 h-4"></i>
+            <span>Proses Top-Up Sekarang</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: SIMULASI LONJAKAN USER & SOLUSI SKALABILITAS                 -->
+    <!-- =================================================================== -->
+    <section id="tab-scalability" class="tab-content hidden space-y-6">
+
+      <!-- Top Control Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        <!-- Left: Traffic Spike Controller (6 Cols) -->
+        <div class="lg:col-span-6 bg-plum-900/90 border border-purple-500/25 rounded-2xl p-5 space-y-4 shadow-lg">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-pink-400">Langkah 1 — Simulasi Event Game</span>
+              <h3 class="text-base font-bold text-white">Lonjakan Gamer Bersamaan (Concurrent Users)</h3>
+            </div>
+            <span id="user-count-display" class="px-3 py-1 rounded-xl bg-plum-950 border border-pink-400/35 font-mono text-sm sm:text-base font-bold text-pink-300 shrink-0">
+              250 Gamer
+            </span>
+          </div>
+
+          <p class="text-xs text-purple-100/80 leading-relaxed">
+            Saat rilis <strong>Skin Collector / Reset Season / Promo 11.11</strong>, ribuan gamer melakukan top-up di detik yang sama dan jadwal aksesnya tidak dapat dibatasi oleh sistem:
+          </p>
+
+          <!-- Range Slider -->
+          <div class="space-y-2">
+            <input id="traffic-slider" type="range" min="250" max="15000" step="250" value="250"
+              oninput="updateTraffic(this.value)"
+              class="w-full h-2 bg-plum-950 rounded-lg appearance-none cursor-pointer accent-pink-500">
+            <div class="flex justify-between text-[11px] font-mono text-purple-300/60">
+              <span>250 (Normal)</span>
+              <span>2.500 (Ramai)</span>
+              <span>8.000 (Reset Season)</span>
+              <span>15.000 (Event Skin)</span>
+            </div>
+          </div>
+
+          <!-- 3 Preset Scenario Buttons -->
+          <div class="grid grid-cols-3 gap-2.5 pt-1">
+            <button onclick="setTrafficPreset(250)" id="preset-250"
+              class="preset-btn py-2.5 px-2.5 rounded-xl border border-pink-400 bg-gradient-to-br from-pink-500/20 to-purple-500/20 text-xs font-semibold text-white transition-all text-center">
+              <div>Normal</div>
+              <div class="font-mono text-[11px] text-pink-300">250 Gamer</div>
+            </button>
+            <button onclick="setTrafficPreset(2500)" id="preset-2500"
+              class="preset-btn py-2.5 px-2.5 rounded-xl border border-purple-500/20 bg-plum-950/70 hover:border-pink-400/40 text-xs font-semibold text-purple-100 transition-all text-center">
+              <div>Ramai / Malam Minggu</div>
+              <div class="font-mono text-[11px] text-amber-400">2.500 Gamer</div>
+            </button>
+            <button onclick="setTrafficPreset(12500)" id="preset-12500"
+              class="preset-btn py-2.5 px-2.5 rounded-xl border border-purple-500/20 bg-plum-950/70 hover:border-pink-400/40 text-xs font-semibold text-purple-100 transition-all text-center">
+              <div>Event Skin Ekstrem</div>
+              <div class="font-mono text-[11px] text-rose-400">12.500+ Gamer</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Architecture Mode Switcher (6 Cols) -->
+        <div class="lg:col-span-6 bg-plum-900/90 border border-purple-500/25 rounded-2xl p-5 space-y-4 shadow-lg">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-purple-300">Langkah 2 — Solusi Tanpa Mengurangi Pengguna</span>
+            <h3 class="text-base font-bold text-white">Pilih Arsitektur Infrastruktur Backend</h3>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- Mode 1 -->
+            <button onclick="setArchitectureMode('monolith')" id="mode-monolith-btn"
+              class="p-3.5 rounded-xl border-2 border-pink-400 bg-gradient-to-br from-pink-500/15 to-purple-500/15 text-left transition-all space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-white">Mode 1: Monolitik Dasar</span>
+                <span class="w-2.5 h-2.5 rounded-full bg-pink-400"></span>
+              </div>
+              <p class="text-[11px] text-purple-100/80 leading-relaxed">
+                1 Server Tunggal + 1 Database langsung tanpa cache & tanpa antrean inject. Rentan <em>crash</em> saat event game.
+              </p>
+            </button>
+
+            <!-- Mode 2 -->
+            <button onclick="setArchitectureMode('optimized')" id="mode-optimized-btn"
+              class="p-3.5 rounded-xl border-2 border-purple-500/20 bg-plum-950/70 hover:border-purple-400/40 text-left transition-all space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-emerald-400">Mode 2: Arsitektur Teroptimasi</span>
+                <span class="w-2.5 h-2.5 rounded-full bg-purple-700"></span>
+              </div>
+              <p class="text-[11px] text-purple-100/80 leading-relaxed">
+                Load Balancer + Auto-Scaling + Redis Cache + Kafka Message Queue untuk Inject Diamond asinkron.
+              </p>
+            </button>
+          </div>
+
+          <!-- Active Infrastructure Tags -->
+          <div id="active-stack-pills" class="flex flex-wrap gap-1.5 pt-1">
+            <span class="px-2.5 py-1 rounded-md bg-plum-950 border border-purple-500/25 text-[11px] font-mono text-purple-200">Single Node Server</span>
+            <span class="px-2.5 py-1 rounded-md bg-plum-950 border border-purple-500/25 text-[11px] font-mono text-purple-200">Direct Synchronous API</span>
+            <span class="px-2.5 py-1 rounded-md bg-rose-500/15 text-[11px] font-mono text-rose-300">No Cache • No Queue</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SYSTEM DIAGNOSIS & HONEST CRITICAL EVALUATION BOX -->
+      <div id="diagnosis-panel" class="rounded-2xl border border-emerald-500/35 bg-emerald-950/25 p-5 transition-all">
+        <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
+          <div class="space-y-2 max-w-3xl">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="diag-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300">
+                SISTEM NORMAL & STABIL
+              </span>
+              <h4 id="diag-title" class="text-sm font-bold text-white">Kapasitas Server Mencukupi Trafik Top-Up Saat Ini</h4>
+            </div>
+            <p id="diag-desc" class="text-xs text-purple-100/85 leading-relaxed">
+              Pada beban normal (250 gamer bersamaan), server tunggal masih sanggup memvalidasi User ID, memproses pembayaran, dan mengirim perintah <em>inject</em> Diamond ke server publisher secara langsung. Coba naikkan beban ke <strong>2.500</strong> atau <strong>12.500+ Gamer</strong> untuk melihat titik kegagalan sistem!
+            </p>
+          </div>
+
+          <!-- Critical Engineering Evaluation -->
+          <div id="honest-eval-box" class="hidden lg:w-96 shrink-0 bg-plum-950/95 border border-pink-400/35 rounded-xl p-3.5 space-y-1.5 shadow-lg">
+            <div class="flex items-center gap-1.5 text-xs font-bold text-pink-300">
+              <i data-lucide="scale" class="w-4 h-4 text-pink-400"></i>
+              <span>Evaluasi Kritis: Apakah Masalah Selesai 100%?</span>
+            </div>
+            <p class="text-[11px] text-purple-100/85 leading-relaxed">
+              <strong>Tidak 100% selesai secara permanen.</strong> Arsitektur ini sukses menangani 12.500+ gamer tanpa membatasi pengguna, namun pada skala enterprise tetap dibutuhkan <strong>auto-scaling berkelanjutan</strong>, <strong>virtual waiting room (antrean adil)</strong> saat terjadi lonjakan ekstrem, serta <strong>monitoring real-time</strong> untuk mengantisipasi <em>rate-limit</em> dari server publisher game.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 REAL-TIME METRIC CARDS -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+
+        <!-- Card 1: CPU Load -->
+        <div class="bg-plum-900/90 border border-purple-500/25 rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-medium text-purple-200/75">CPU & Worker Node Load</span>
+            <i data-lucide="cpu" class="w-4 h-4 text-pink-400"></i>
+          </div>
+          <div class="flex items-baseline justify-between">
+            <span id="metric-cpu" class="text-2xl font-mono font-bold text-white">14%</span>
+            <span id="metric-nodes" class="text-[11px] font-mono text-purple-200/70">1 Node Aktif</span>
+          </div>
+          <div class="w-full bg-plum-950 rounded-full h-2 overflow-hidden">
+            <div id="bar-cpu" class="bg-emerald-500 h-2 rounded-full transition-all duration-300" style="width: 14%"></div>
+          </div>
+        </div>
+
+        <!-- Card 2: Database Connection -->
+        <div class="bg-plum-900/90 border border-purple-500/25 rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-medium text-purple-200/75">Database Pool & Query</span>
+            <i data-lucide="database" class="w-4 h-4 text-purple-400"></i>
+          </div>
+          <div class="flex items-baseline justify-between">
+            <span id="metric-db" class="text-2xl font-mono font-bold text-white">16%</span>
+            <span id="metric-cache-hit" class="text-[11px] font-mono text-purple-200/70">Redis Hit: 0%</span>
+          </div>
+          <div class="w-full bg-plum-950 rounded-full h-2 overflow-hidden">
+            <div id="bar-db" class="bg-emerald-500 h-2 rounded-full transition-all duration-300" style="width: 16%"></div>
+          </div>
+        </div>
+
+        <!-- Card 3: Latency -->
+        <div class="bg-plum-900/90 border border-purple-500/25 rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-medium text-purple-200/75">Latency & Inject Speed</span>
+            <i data-lucide="gauge" class="w-4 h-4 text-fuchsia-400"></i>
+          </div>
+          <div class="flex items-baseline justify-between">
+            <span id="metric-latency" class="text-2xl font-mono font-bold text-white">52 ms</span>
+            <span id="metric-latency-status" class="text-[11px] font-mono text-emerald-400">Instan (&lt;1 dtk)</span>
+          </div>
+          <div class="w-full bg-plum-950 rounded-full h-2 overflow-hidden">
+            <div id="bar-latency" class="bg-emerald-500 h-2 rounded-full transition-all duration-300" style="width: 8%"></div>
+          </div>
+        </div>
+
+        <!-- Card 4: Diamond Inject Success Rate -->
+        <div class="bg-plum-900/90 border border-purple-500/25 rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-medium text-purple-200/75">Status Inject Diamond</span>
+            <i data-lucide="gem" class="w-4 h-4 text-pink-400"></i>
+          </div>
+          <div class="flex items-baseline justify-between">
+            <span id="metric-success" class="text-2xl font-mono font-bold text-emerald-400">100.0%</span>
+            <span id="metric-error" class="text-[11px] font-mono text-purple-200/70">Error 503/504: 0.0%</span>
+          </div>
+          <div class="w-full bg-plum-950 rounded-full h-2 overflow-hidden">
+            <div id="bar-success" class="bg-emerald-500 h-2 rounded-full transition-all duration-300" style="width: 100%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LIVE LOG TERMINAL & ANALYSIS SIDEBAR -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        <!-- Live Server Log Terminal (8 Cols) -->
+        <div class="lg:col-span-8 bg-plum-950 border border-purple-500/25 rounded-2xl overflow-hidden flex flex-col shadow-xl">
+          <div class="bg-plum-900 px-4 py-2.5 border-b border-purple-500/20 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <div class="flex gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+              </div>
+              <span class="text-xs font-mono font-semibold text-purple-100 ml-2">natimel-topup-cluster.log</span>
+            </div>
+            <button onclick="clearLogs()" class="text-[11px] font-mono text-purple-300/75 hover:text-pink-300 transition">Bersihkan Log</button>
+          </div>
+          <div id="terminal-logs" class="p-4 font-mono text-xs space-y-1.5 h-64 overflow-y-auto">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Behavior Breakdown Card (4 Cols) -->
+        <div class="lg:col-span-4 bg-plum-900/90 border border-purple-500/25 rounded-2xl p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <h4 class="text-sm font-bold text-white flex items-center gap-2">
+              <i data-lucide="shield-alert" class="w-4 h-4 text-pink-400"></i>
+              Analisis Perilaku Sistem
+            </h4>
+            <div id="behavior-breakdown" class="space-y-2.5 text-xs">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <button onclick="switchTab('tab-topup')" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-pink-500/20 to-purple-500/20 hover:from-pink-500/30 hover:to-purple-500/30 border border-pink-400/35 text-xs font-semibold text-pink-200 transition flex items-center justify-center gap-2">
+            <i data-lucide="gem" class="w-4 h-4 text-pink-300"></i>
+            <span>Uji Top-Up Diamond Sekarang</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: ARSITEKTUR SISTEM & ALUR DATA (INTERACTIVE DIAGRAM)          -->
+    <!-- =================================================================== -->
+    <section id="tab-architecture" class="tab-content hidden space-y-6">
+
+      <!-- Header Info -->
+      <div class="bg-plum-900/90 border border-purple-500/25 rounded-2xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-pink-400">Enterprise System Blueprint • NaTiMel TopUp</span>
+          <h2 class="text-lg font-bold text-white">Arsitektur Distributed Game Top-Up & High Availability</h2>
+          <p class="text-xs text-purple-200/75 mt-1">
+            Klik setiap komponen pada diagram di bawah untuk melihat peran, solusi saat lonjakan gamer, dan teknologi yang digunakan.
+          </p>
+        </div>
+        <div class="flex items-center gap-2 bg-plum-950 px-3.5 py-2 rounded-xl border border-pink-400/30 text-xs shrink-0">
+          <span class="w-2.5 h-2.5 rounded-full bg-pink-400 animate-ping"></span>
+          <span class="text-purple-100 font-medium">Klik node untuk inspeksi teknis</span>
+        </div>
+      </div>
+
+      <!-- Diagram + Inspector Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Left: Interactive Architecture Diagram (8 Cols) -->
+        <div class="lg:col-span-8 bg-plum-900/85 border border-purple-500/25 rounded-2xl p-5 sm:p-6 relative overflow-hidden">
+          <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#ec4899 1px, transparent 1px); background-size: 22px 22px;"></div>
+
+          <div class="relative z-10 space-y-5">
+
+            <!-- LAYER 1: GAMER CLIENT & API GATEWAY / LOAD BALANCER -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <button onclick="selectArchNode('gamer')" id="arch-node-gamer"
+                class="arch-card w-full sm:w-56 p-3.5 rounded-xl border-2 border-pink-400 bg-plum-950/95 hover:border-pink-300 text-left transition-all shadow-lg animate-pulse-glow">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-[10px] font-mono uppercase text-pink-400 font-bold">1. Client Layer</span>
+                  <i data-lucide="gamepad-2" class="w-4 h-4 text-pink-400"></i>
+                </div>
+                <div class="text-xs font-bold text-white">Gamer / Client (Web & Mobile)</div>
+                <div class="text-[11px] text-purple-200/70 mt-0.5">12.500+ Concurrent Top-Up Users</div>
+              </button>
+
+              <div class="hidden sm:flex items-center text-pink-400">
+                <i data-lucide="arrow-right" class="w-5 h-5 animate-pulse"></i>
+              </div>
+              <div class="sm:hidden text-pink-400">
+                <i data-lucide="arrow-down" class="w-5 h-5"></i>
+              </div>
+
+              <button onclick="selectArchNode('gateway')" id="arch-node-gateway"
+                class="arch-card w-full sm:w-64 p-3.5 rounded-xl border border-purple-500/30 bg-plum-950/95 hover:border-pink-400 text-left transition-all shadow-lg">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-[10px] font-mono uppercase text-purple-300 font-bold">2. Edge & Routing</span>
+                  <i data-lucide="shield" class="w-4 h-4 text-purple-300"></i>
+                </div>
+                <div class="text-xs font-bold text-white">CDN & API Gateway / Load Balancer</div>
+                <div class="text-[11px] text-purple-200/70 mt-0.5">Nginx / Cloudflare • Fair Queue & SSL</div>
+              </button>
+            </div>
+
+            <!-- Connector Down -->
+            <div class="flex justify-center">
+              <div class="flex flex-col items-center text-pink-400/80">
+                <span class="text-[10px] font-mono bg-plum-950 px-2.5 py-0.5 rounded border border-purple-500/25 text-purple-200/75">Distribusi Beban Otomatis (Least Connections)</span>
+                <i data-lucide="arrow-down" class="w-5 h-5 mt-1"></i>
+              </div>
+            </div>
+
+            <!-- LAYER 3: AUTO-SCALING TOP-UP SERVICE NODES -->
+            <div class="p-4 rounded-2xl border border-dashed border-pink-400/40 bg-gradient-to-br from-pink-500/10 to-purple-500/10 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-mono font-bold text-pink-200">3. Auto-Scaling Top-Up Service Nodes (Kubernetes Pods)</span>
+                <span class="px-2 py-0.5 rounded text-[10px] bg-emerald-500/20 text-emerald-300 font-mono">Stateless Microservices</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <button onclick="selectArchNode('service')" id="arch-node-service"
+                  class="arch-card p-3 rounded-xl border border-purple-500/30 bg-plum-950/95 hover:border-pink-400 text-left transition-all">
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="text-[10px] font-mono text-emerald-400">Pod #1</span>
+                    <i data-lucide="server" class="w-3.5 h-3.5 text-emerald-400"></i>
+                  </div>
+                  <div class="text-xs font-bold text-white">Top-Up Catalog Service</div>
+                  <div class="text-[10px] text-purple-200/70">List Game & Harga Promo</div>
+                </button>
+
+                <button onclick="selectArchNode('service')"
+                  class="arch-card p-3 rounded-xl border border-purple-500/30 bg-plum-950/95 hover:border-pink-400 text-left transition-all">
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="text-[10px] font-mono text-emerald-400">Pod #2</span>
+                    <i data-lucide="server" class="w-3.5 h-3.5 text-emerald-400"></i>
+                  </div>
+                  <div class="text-xs font-bold text-white">Player ID Validator</div>
+                  <div class="text-[10px] text-purple-200/70">Lookup UID & Server Game</div>
+                </button>
+
+                <button onclick="selectArchNode('service')"
+                  class="arch-card p-3 rounded-xl border border-purple-500/30 bg-plum-950/95 hover:border-pink-400 text-left transition-all">
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="text-[10px] font-mono text-emerald-400">Pod #3 (Auto)</span>
+                    <i data-lucide="server" class="w-3.5 h-3.5 text-emerald-400"></i>
+                  </div>
+                  <div class="text-xs font-bold text-white">Order & Webhook Handler</div>
+                  <div class="text-[10px] text-purple-200/70">Orkestrasi Pembayaran</div>
+                </button>
+              </div>
+            </div>
+
+            <!-- Connector Split -->
+            <div class="grid grid-cols-2 gap-4 text-center text-[10px] font-mono text-purple-200/75">
+              <div class="flex flex-col items-center">
+                <span>Fast Read Katalog & UID (&lt;5ms)</span>
+                <i data-lucide="arrow-down" class="w-4 h-4 text-amber-400 mt-0.5"></i>
+              </div>
+              <div class="flex flex-col items-center">
+                <span>Async Event Inject Diamond</span>
+                <i data-lucide="arrow-down" class="w-4 h-4 text-pink-400 mt-0.5"></i>
+              </div>
+            </div>
+
+            <!-- LAYER 4 & 5: REDIS CACHE & MESSAGE QUEUE / KAFKA -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <button onclick="selectArchNode('redis')" id="arch-node-redis"
+                class="arch-card p-3.5 rounded-xl border border-purple-500/30 bg-plum-950/95 hover:border-amber-400 text-left transition-all">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-[10px] font-mono uppercase text-amber-400 font-bold">4. In-Memory Cache</span>
+                  <i data-lucide="zap" class="w-4 h-4 text-amber-400"></i>
+                </div>
+                <div class="text-xs font-bold text-white">Redis Cache (Harga & Validasi ID)</div>
+                <div class="text-[11px] text-purple-200/70 mt-0.5">Menahan 88% Query Baca Katalog & Nickname</div>
+              </button>
+
+              <button onclick="selectArchNode('kafka')" id="arch-node-kafka"
+                class="arch-card p-3.5 rounded-xl border border-purple-500/30 bg-plum-950/95 hover:border-pink-400 text-left transition-all">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-[10px] font-mono uppercase text-pink-400 font-bold">5. Event Streaming</span>
+                  <i data-lucide="git-merge" class="w-4 h-4 text-pink-400"></i>
+                </div>
+                <div class="text-xs font-bold text-white">Message Queue / Apache Kafka</div>
+                <div class="text-[11px] text-purple-200/70 mt-0.5">Antrean Inject Diamond Asinkron & Retry</div>
+              </button>
+            </div>
+
+            <!-- LAYER 6 & 7: DISTRIBUTED DATABASE & EXTERNAL STAKEHOLDER API -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+              <button onclick="selectArchNode('database')" id="arch-node-database"
+                class="arch-card p-3.5 rounded-xl border border-purple-500/30 bg-plum-950/95 hover:border-emerald-400 text-left transition-all">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-[10px] font-mono uppercase text-emerald-400 font-bold">6. Storage Layer</span>
+                  <i data-lucide="database" class="w-4 h-4 text-emerald-400"></i>
+                </div>
+                <div class="text-xs font-bold text-white">Distributed Database & Read Replicas</div>
+                <div class="text-[11px] text-purple-200/70 mt-0.5">PostgreSQL Cluster + PgBouncer Connection Pool</div>
+              </button>
+
+              <button onclick="selectArchNode('external')" id="arch-node-external"
+                class="arch-card p-3.5 rounded-xl border border-purple-500/30 bg-plum-950/95 hover:border-rose-400 text-left transition-all">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-[10px] font-mono uppercase text-rose-400 font-bold">7. External Stakeholders</span>
+                  <i data-lucide="globe" class="w-4 h-4 text-rose-400"></i>
+                </div>
+                <div class="text-xs font-bold text-white">Payment Gateway & Game Publisher API</div>
+                <div class="text-[11px] text-purple-200/70 mt-0.5">Midtrans/Xendit + Moonton/Garena/Riot Direct API</div>
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Right: Technical Component Inspector Card (4 Cols) -->
+        <div class="lg:col-span-4 bg-plum-900/90 border border-fuchsia-500/25 rounded-2xl p-5 sticky top-28 space-y-4 shadow-xl">
+          <div class="flex items-center justify-between border-b border-purple-500/20 pb-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-pink-400">Inspektor Komponen</span>
+            <span id="arch-detail-tag" class="px-2.5 py-0.5 rounded bg-pink-500/20 text-pink-200 border border-pink-400/30 text-[11px] font-mono">1. Client Layer</span>
+          </div>
+
+          <div class="space-y-3">
+            <h3 id="arch-detail-title" class="text-base font-bold text-white">Gamer / Client (Web & Mobile)</h3>
+
+            <div class="space-y-1">
+              <div class="text-[11px] font-semibold text-purple-300/75 uppercase">Peran Komponen:</div>
+              <p id="arch-detail-role" class="text-xs text-purple-100 leading-relaxed">
+                Antarmuka pengguna tempat ribuan gamer memilih game, memasukkan User ID & Server ID, serta melakukan pembayaran top-up melalui browser maupun perangkat mobile.
+              </p>
+            </div>
+
+            <div class="space-y-1">
+              <div class="text-[11px] font-semibold text-purple-300/75 uppercase">Solusi & Masalah Saat Lonjakan User:</div>
+              <p id="arch-detail-problem" class="text-xs text-purple-200/85 leading-relaxed">
+                Gamer mengakses platform secara serentak saat rilis skin baru atau promo 11.11 tanpa bisa diatur jadwalnya. Client menerapkan idempotency token pada tombol bayar agar klik berulang tidak memicu transaksi ganda.
+              </p>
+            </div>
+
+            <div class="p-3 rounded-xl bg-plum-950 border border-purple-500/25 space-y-1">
+              <div class="text-[11px] font-semibold text-emerald-400 uppercase flex items-center gap-1.5">
+                <i data-lucide="cpu" class="w-3.5 h-3.5"></i>
+                <span>Teknologi yang Digunakan:</span>
+              </div>
+              <p id="arch-detail-tech" class="text-xs font-mono text-pink-300 leading-relaxed">
+                HTML5, Tailwind CSS, Progressive Web App (PWA), REST/JSON API, Client-side Idempotency Key
+              </p>
+            </div>
+          </div>
+
+          <!-- Quick Jump Pills -->
+          <div class="pt-3 border-t border-purple-500/20 flex flex-wrap gap-1.5">
+            <button onclick="selectArchNode('gamer')" class="px-2.5 py-1 rounded-lg bg-plum-950 hover:bg-pink-500/20 border border-purple-500/20 text-[11px] text-purple-100">1. Gamer</button>
+            <button onclick="selectArchNode('gateway')" class="px-2.5 py-1 rounded-lg bg-plum-950 hover:bg-pink-500/20 border border-purple-500/20 text-[11px] text-purple-100">2. API Gateway</button>
+            <button onclick="selectArchNode('service')" class="px-2.5 py-1 rounded-lg bg-plum-950 hover:bg-pink-500/20 border border-purple-500/20 text-[11px] text-purple-100">3. Auto-Scaling</button>
+            <button onclick="selectArchNode('redis')" class="px-2.5 py-1 rounded-lg bg-plum-950 hover:bg-pink-500/20 border border-purple-500/20 text-[11px] text-purple-100">4. Redis Cache</button>
+            <button onclick="selectArchNode('kafka')" class="px-2.5 py-1 rounded-lg bg-plum-950 hover:bg-pink-500/20 border border-purple-500/20 text-[11px] text-purple-100">5. Kafka Queue</button>
+            <button onclick="selectArchNode('database')" class="px-2.5 py-1 rounded-lg bg-plum-950 hover:bg-pink-500/20 border border-purple-500/20 text-[11px] text-purple-100">6. Distributed DB</button>
+            <button onclick="selectArchNode('external')" class="px-2.5 py-1 rounded-lg bg-plum-950 hover:bg-pink-500/20 border border-purple-500/20 text-[11px] text-purple-100">7. Publisher API</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: PAYMENT GATEWAY & GAME PUBLISHER INJECT STEPPER              -->
+  <!-- ===================================================================== -->
+  <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-plum-950/85 backdrop-blur-sm p-4">
+    <div class="bg-plum-900 border border-pink-500/35 rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-5">
+      <div class="flex items-center justify-between border-b border-purple-500/20 pb-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-pink-500/25 to-purple-500/25 border border-pink-400/30 flex items-center justify-center text-pink-300">
+            <i data-lucide="zap" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="text-sm font-bold text-white">Simulasi Payment Gateway & Publisher Inject</h3>
+            <p id="modal-tx-id" class="text-[11px] font-mono text-purple-200/75">NTM-2026-908123</p>
+          </div>
+        </div>
+        <button onclick="closeCheckoutModal()" class="text-purple-200/70 hover:text-white p-1">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- 4-Step Realistic Top-Up Pipeline -->
+      <div class="space-y-2.5">
+        <div id="step-1" class="flex items-start gap-3 p-3 rounded-xl bg-plum-950/80 border border-purple-500/25">
+          <div id="step-1-icon" class="mt-0.5 text-pink-400"><i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i></div>
+          <div class="flex-1">
+            <div class="text-xs font-bold text-white">1. Validasi User ID & Server Game</div>
+            <div id="step-1-desc" class="text-[11px] text-purple-200/70">Memeriksa validitas akun game tujuan...</div>
+          </div>
+        </div>
+
+        <div id="step-2" class="flex items-start gap-3 p-3 rounded-xl bg-plum-950/40 border border-purple-500/15 opacity-50">
+          <div id="step-2-icon" class="mt-0.5 text-purple-400/50"><i data-lucide="circle" class="w-4 h-4"></i></div>
+          <div class="flex-1">
+            <div class="text-xs font-bold text-white">2. Request Payment Gateway & Webhook</div>
+            <div id="step-2-desc" class="text-[11px] text-purple-200/70">Menunggu inisialisasi transaksi pembayaran...</div>
+          </div>
+        </div>
+
+        <div id="step-3" class="flex items-start gap-3 p-3 rounded-xl bg-plum-950/40 border border-purple-500/15 opacity-50">
+          <div id="step-3-icon" class="mt-0.5 text-purple-400/50"><i data-lucide="circle" class="w-4 h-4"></i></div>
+          <div class="flex-1">
+            <div class="text-xs font-bold text-white">3. Inject Diamond ke Server Game Publisher</div>
+            <div id="step-3-desc" class="text-[11px] text-purple-200/70">Menunggu perintah top-up ke API Publisher...</div>
+          </div>
+        </div>
+
+        <div id="step-4" class="flex items-start gap-3 p-3 rounded-xl bg-plum-950/40 border border-purple-500/15 opacity-50">
+          <div id="step-4-icon" class="mt-0.5 text-purple-400/50"><i data-lucide="circle" class="w-4 h-4"></i></div>
+          <div class="flex-1">
+            <div class="text-xs font-bold text-white">4. Sukses & Penerbitan Receipt ID</div>
+            <div id="step-4-desc" class="text-[11px] text-purple-200/70">Menunggu konfirmasi masuk ke akun gamer...</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Result Box -->
+      <div id="checkout-result-box" class="hidden rounded-xl p-4 border text-xs space-y-1.5">
+        <!-- Populated dynamically -->
+      </div>
+
+      <div class="flex items-center justify-between pt-2">
+        <button onclick="closeCheckoutModal(); openCodeModal();" class="text-xs font-semibold text-pink-300 hover:text-pink-200 flex items-center gap-1.5">
+          <i data-lucide="code" class="w-3.5 h-3.5"></i>
+          <span>Lihat JSON Payload & Kode API</span>
+        </button>
+        <button onclick="closeCheckoutModal()" class="px-4 py-2 rounded-xl bg-plum-950 hover:bg-plum-850 border border-purple-500/30 text-xs font-semibold text-white">
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: JSON PAYLOAD & API SOURCE CODE INSPECTOR                     -->
+  <!-- ===================================================================== -->
+  <div id="code-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-plum-950/85 backdrop-blur-sm p-4">
+    <div class="bg-plum-900 border border-pink-500/35 rounded-2xl max-w-2xl w-full p-6 shadow-2xl space-y-4 max-h-[90vh] flex flex-col">
+      <div class="flex items-center justify-between border-b border-purple-500/20 pb-3">
+        <div>
+          <h3 class="text-sm font-bold text-white flex items-center gap-2">
+            <i data-lucide="terminal" class="w-4 h-4 text-pink-400"></i>
+            Simulasi Payload JSON — Payment Gateway & Game Publisher API
+          </h3>
+          <p class="text-[11px] text-purple-200/75">Gunakan tampilan ini saat presentasi untuk menjelaskan integrasi pembayaran dan pengiriman Diamond ke server publisher.</p>
+        </div>
+        <button onclick="closeCodeModal()" class="text-purple-200/70 hover:text-white p-1">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="overflow-y-auto space-y-4 pr-1 font-mono text-xs">
+        <div>
+          <div class="text-[11px] text-pink-300 font-semibold mb-1">// 1. Request Payload ke Payment Gateway Stakeholder (Midtrans / Xendit)</div>
+          <pre class="bg-plum-950 border border-purple-500/25 rounded-xl p-3.5 text-emerald-300 overflow-x-auto leading-relaxed">{
+  "merchant": "NATIMEL-TOPUP-ID",
+  "invoice_id": "NTM-INV-20261128-7741",
+  "idempotency_key": "ntm-uuid-9182-7364-abcd",
+  "player_account": {
+    "user_id": "849201742",
+    "zone_id": "2024",
+    "nickname": "NTM_ProGamer#2024"
+  },
+  "payment_channel": "QRIS_INSTAN",
+  "total_amount_idr": 45000,
+  "webhook_url": "https://api.natimeltopup.id/v1/webhooks/payment-callback"
+}</pre>
+        </div>
+
+        <div>
+          <div class="text-[11px] text-purple-300 font-semibold mb-1">// 2. Async Kafka Consumer: Inject Diamond ke Server Game Publisher</div>
+          <pre class="bg-plum-950 border border-purple-500/25 rounded-xl p-3.5 text-purple-100 overflow-x-auto leading-relaxed"><span class="text-pink-400">async function</span> <span class="text-purple-300">injectGameCurrency</span>(orderEvent, clusterState) {
+  <span class="text-purple-400/60">// Jika arsitektur monolitik & trafik > 2000 gamer, koneksi DB/API timeout</span>
+  <span class="text-pink-400">if</span> (clusterState.mode === <span class="text-amber-300">'monolith'</span> && clusterState.users > <span class="text-rose-400">2000</span>) {
+    <span class="text-pink-400">throw new</span> <span class="text-rose-400">Error</span>(<span class="text-amber-300">'504 Gateway Timeout: Publisher Connection Pool Full'</span>);
+  }
+
+  <span class="text-purple-400/60">// Pada Arsitektur Teroptimasi: dorong event ke Kafka Topic</span>
+  <span class="text-pink-400">await</span> kafkaProducer.send({
+    topic: <span class="text-amber-300">'game.diamond.inject'</span>,
+    messages: [{ key: orderEvent.invoice_id, value: JSON.stringify(orderEvent) }]
+  });
+
+  <span class="text-purple-400/60">// Response sukses dari Direct Publisher API (Moonton / Garena / Riot / HoYoverse)</span>
+  <span class="text-pink-400">return</span> {
+    status: <span class="text-emerald-400">"DELIVERED"</span>,
+    publisher_receipt_id: <span class="text-amber-300">"PUB-RCPT-99812044"</span>,
+    delivery_latency_ms: <span class="text-pink-300">112</span>
+  };
+}</pre>
+        </div>
+      </div>
+
+      <div class="flex justify-end pt-2 border-t border-purple-500/20">
+        <button onclick="closeCodeModal()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-400 hover:to-purple-500 text-xs font-bold text-white">
+          Kembali ke Simulasi
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT APPLICATION LOGIC                                          -->
+  <!-- ===================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. DATA KATALOG GAME & STATE APLIKASI
+    // -----------------------------------------------------------------------
+    const state = {
+      activeTab: 'tab-topup',
+      selectedGameFilter: 'ALL',
+      userId: '849201742',
+      zoneId: '2024',
+      selectedPayment: 'QRIS_INSTAN',
+      concurrentUsers: 250,
+      archMode: 'monolith', // 'monolith' | 'optimized'
+      products: [
+        // Mobile Legends
+        { id: 1, game: 'Mobile Legends', title: '86 Diamonds (78 + 8 Bonus)', price: 22500, tag: 'Instan 1 Detik', icon: 'gem' },
+        { id: 2, game: 'Mobile Legends', title: '172 Diamonds (156 + 16 Bonus)', price: 44000, tag: 'Terlaris', icon: 'gem' },
+        { id: 3, game: 'Mobile Legends', title: 'Weekly Diamond Pass', price: 27500, tag: 'Promo Hemat', icon: 'crown' },
+        // Free Fire
+        { id: 4, game: 'Free Fire', title: '140 Diamonds FF', price: 19500, tag: 'Instan', icon: 'flame' },
+        { id: 5, game: 'Free Fire', title: '355 Diamonds FF', price: 48000, tag: 'Hot Item', icon: 'flame' },
+        // PUBG Mobile
+        { id: 6, game: 'PUBG Mobile', title: '60 UC Unknown Cash', price: 14500, tag: 'Instan', icon: 'crosshair' },
+        { id: 7, game: 'PUBG Mobile', title: '325 UC (300 + 25 Bonus)', price: 73000, tag: 'Royale Pass', icon: 'crosshair' },
+        // Genshin Impact
+        { id: 8, game: 'Genshin Impact', title: '60 Genesis Crystals', price: 15500, tag: 'Auto-Inject', icon: 'sparkles' },
+        { id: 9, game: 'Genshin Impact', title: 'Blessing of the Welkin Moon', price: 75000, tag: 'Best Value', icon: 'moon' },
+        // Valorant
+        { id: 10, game: 'Valorant', title: '475 Valorant Points (VP)', price: 54000, tag: 'Riot Direct', icon: 'swords' },
+        { id: 11, game: 'Valorant', title: '1000 Valorant Points (VP)', price: 108000, tag: 'Instan', icon: 'swords' }
+      ],
+      cart: [
+        { productId: 2, qty: 1 }
+      ],
+      metrics: {
+        cpu: 14,
+        db: 16,
+        latency: 52,
+        successRate: 100.0,
+        errorRate: 0.0,
+        cacheHit: 0,
+        activeNodes: 1
+      }
+    };
+
+    const paymentFees = {
+      QRIS_INSTAN: 1000,
+      VA_BANK: 2500,
+      EWALLET: 1500,
+      PULSA_CARRIER: 3000
+    };
+
+    // Architecture Component Inspector Data (7 Komponen)
+    const archDetails = {
+      gamer: {
+        tag: '1. Client Layer',
+        title: 'Gamer / Client (Web & Mobile)',
+        role: 'Antarmuka pengguna tempat ribuan gamer memilih game, memasukkan User ID & Server ID, serta melakukan pembayaran top-up melalui browser maupun perangkat mobile.',
+        problem: 'Gamer mengakses platform secara serentak saat rilis skin baru atau promo 11.11 tanpa bisa diatur jadwalnya. Client menerapkan idempotency token pada tombol bayar agar klik berulang tidak memicu transaksi ganda.',
+        tech: 'HTML5, Tailwind CSS, Progressive Web App (PWA), REST/JSON API, Client-side Idempotency Key'
+      },
+      gateway: {
+        tag: '2. Edge & Routing',
+        title: 'CDN & API Gateway / Load Balancer',
+        role: 'Menyajikan aset statis katalog game dari CDN terdekat serta bertindak sebagai pintu masuk utama yang membagi seluruh trafik API secara merata ke server backend.',
+        problem: 'Mencegah satu server tunggal tumbang akibat dibanjiri jutaan request HTTP saat event dimulai, sekaligus menyediakan mekanisme Virtual Waiting Room / Fair Rate-Limiting bila terjadi lonjakan ekstrem.',
+        tech: 'Cloudflare CDN, Nginx / AWS Application Load Balancer, SSL/TLS Termination, Rate Limiter'
+      },
+      service: {
+        tag: '3. Compute Tier',
+        title: 'Auto-Scaling Top-Up Service Nodes',
+        role: 'Menjalankan layanan inti aplikasi secara terpisah (Catalog Service, Player ID Validator, dan Order Orchestrator) dalam bentuk container stateless.',
+        problem: 'Ketika beban CPU melewati 70% akibat lonjakan transaksi, sistem otomatis menambah jumlah instance/pod baru (Horizontal Scaling) tanpa downtime.',
+        tech: 'Docker, Kubernetes (HPA - Horizontal Pod Autoscaler), Node.js / Go Microservices'
+      },
+      redis: {
+        tag: '4. In-Memory Cache',
+        title: 'Redis Cache (Katalog Harga & Validasi ID)',
+        role: 'Menyimpan daftar harga paket Diamond/UC/VP serta hasil lookup Nickname Player ID yang sering diakses di dalam memori RAM berkecepatan tinggi.',
+        problem: 'Menghilangkan 85–90% beban baca berulang ke database utama maupun API pengecekan ID publisher sehingga respons halaman tetap di bawah 50 milidetik.',
+        tech: 'Redis Cluster In-Memory Store, TTL Cache Invalidation, Distributed Session Lock'
+      },
+      kafka: {
+        tag: '5. Event Streaming',
+        title: 'Message Queue / Kafka (Antrean Inject Diamond Asinkron)',
+        role: 'Menampung seluruh pesanan yang sudah dibayar ke dalam topik antrean terurut agar diproses secara asinkron oleh worker pengirim Diamond.',
+        problem: 'Komunikasi ke API Publisher Game membutuhkan waktu 1–2 detik; dengan Kafka, transaksi tidak hilang dan tidak mengalami timeout meskipun 12.500+ gamer bayar bersamaan.',
+        tech: 'Apache Kafka / RabbitMQ, Dead-Letter Queue (DLQ), Exponential Backoff Auto-Retry'
+      },
+      database: {
+        tag: '6. Storage Layer',
+        title: 'Distributed Database & Read Replicas',
+        role: 'Menyimpan catatan transaksi finansial, status pembayaran, dan riwayat receipt dengan jaminan konsistensi ACID serta pemisahan jalur tulis (Primary) dan baca (Replica).',
+        problem: 'Mencegah error "Too Many Connections / Pool Exhausted" pada lonjakan trafik tinggi menggunakan connection pooling terpusat.',
+        tech: 'PostgreSQL Primary-Replica Cluster, PgBouncer Connection Pooler, Partitioned Ledger Table'
+      },
+      external: {
+        tag: '7. External Stakeholders',
+        title: 'External Payment Gateway & Game Publisher API',
+        role: 'Menghubungkan NaTiMel TopUp dengan saluran pembayaran stakeholder (QRIS, VA Bank, E-Wallet, Pulsa) serta server resmi penerbit game untuk pengiriman Diamond.',
+        problem: 'Menjamin transaksi lintas sistem tetap sinkron dan aman dari duplikasi top-up melalui verifikasi tanda tangan Webhook dan Receipt ID resmi publisher.',
+        tech: 'Midtrans/Xendit Webhook HMAC-SHA256, Direct Publisher API (Moonton, Garena, Riot, HoYoverse)'
+      }
+    };
+
+    // -----------------------------------------------------------------------
+    // 2. HELPER FUNCTIONS
+    // -----------------------------------------------------------------------
+    function formatRupiah(num) {
+      return 'Rp ' + num.toLocaleString('id-ID');
+    }
+
+    function getTimestamp() {
+      const now = new Date();
+      return now.toTimeString().split(' ')[0] + '.' + String(now.getMilliseconds()).padStart(3, '0');
+    }
+
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      document.getElementById(tabId).classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('border-pink-400', 'text-pink-300', 'font-semibold');
+        btn.classList.add('border-transparent', 'text-purple-200/70', 'font-medium');
+      });
+
+      const activeBtn = document.getElementById('btn-' + tabId);
+      activeBtn.classList.remove('border-transparent', 'text-purple-200/70', 'font-medium');
+      activeBtn.classList.add('border-pink-400', 'text-pink-300', 'font-semibold');
+
+      lucide.createIcons();
+    }
+
+    // -----------------------------------------------------------------------
+    // 3. TAB 1: PLAYER ID PREVIEW, FILTER & CATALOG RENDERING
+    // -----------------------------------------------------------------------
+    function updatePlayerPreview() {
+      const uid = document.getElementById('input-user-id').value.trim() || '849201742';
+      const zid = document.getElementById('input-zone-id').value.trim();
+      state.userId = uid;
+      state.zoneId = zid;
+
+      const suffix = zid ? ` (${zid})` : '';
+      const shortHash = uid.slice(-4);
+      document.getElementById('player-nickname-preview').textContent = `NTM_Player#${shortHash}`;
+      document.getElementById('summary-target-id').textContent = `${uid}${suffix}`;
+    }
+
+    function renderGameFilters() {
+      const games = ['ALL', 'Mobile Legends', 'Free Fire', 'PUBG Mobile', 'Genshin Impact', 'Valorant'];
+      const bar = document.getElementById('game-filter-bar');
+
+      bar.innerHTML = games.map(g => {
+        const isActive = state.selectedGameFilter === g;
+        const label = g === 'ALL' ? 'Semua Game (11)' : g;
+        return `
+          <button onclick="setGameFilter('${g}')"
+            class="px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all border
+            ${isActive
+              ? 'bg-gradient-to-r from-pink-500/25 to-purple-500/25 border-pink-400 text-pink-200 shadow-sm'
+              : 'bg-plum-900/80 border-purple-500/20 text-purple-200/75 hover:text-white hover:border-pink-400/40'}">
+            ${label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function setGameFilter(gameName) {
+      state.selectedGameFilter = gameName;
+      renderGameFilters();
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('product-grid');
+      const filtered = state.selectedGameFilter === 'ALL'
+        ? state.products
+        : state.products.filter(p => p.game === state.selectedGameFilter);
+
+      document.getElementById('catalog-count-label').textContent = `Menampilkan ${filtered.length} Paket Top-Up`;
+
+      grid.innerHTML = filtered.map(p => `
+        <div class="bg-plum-900/90 border border-purple-500/25 hover:border-pink-400/55 rounded-2xl p-4 flex flex-col justify-between transition-all group shadow-md">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-[11px] font-bold text-purple-100 truncate">${p.game}</span>
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-gradient-to-r from-pink-500/20 to-purple-500/20 text-pink-200 border border-pink-400/30 shrink-0">
+                ${p.tag}
+              </span>
+            </div>
+
+            <div class="flex items-center gap-3 p-2.5 rounded-xl bg-plum-950/90 border border-purple-500/20 group-hover:border-pink-400/35 transition-colors">
+              <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-pink-500/25 to-purple-600/25 border border-pink-400/25 flex items-center justify-center text-pink-300 shrink-0">
+                <i data-lucide="${p.icon}" class="w-5 h-5"></i>
+              </div>
+              <div class="min-w-0">
+                <div class="text-xs font-bold text-white leading-snug line-clamp-2">${p.title}</div>
+                <div class="text-sm font-mono font-extrabold text-pink-400 mt-1">${formatRupiah(p.price)}</div>
+              </div>
+            </div>
+          </div>
+
+          <button onclick="addToCart(${p.id})"
+            class="mt-3.5 w-full py-2 px-3 rounded-xl text-xs font-semibold bg-plum-950 hover:bg-gradient-to-r hover:from-pink-500 hover:to-purple-600 text-pink-200 hover:text-white border border-purple-500/30 hover:border-pink-400 transition-all flex items-center justify-center gap-1.5">
+            <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i>
+            <span>Pilih Paket Top-Up</span>
+          </button>
+        </div>
+      `).join('');
+
+      lucide.createIcons();
+    }
+
+    function addToCart(productId) {
+      const product = state.products.find(p => p.id === productId);
+      if (!product) return;
+
+      const existing = state.cart.find(item => item.productId === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({ productId, qty: 1 });
+      }
+      renderCart();
+      appendLog('INFO', `[Storefront] Paket "${product.game} - ${product.title}" ditambahkan ke keranjang.`);
+    }
+
+    function updateCartQty(productId, delta) {
+      const idx = state.cart.findIndex(item => item.productId === productId);
+      if (idx === -1) return;
+
+      const newQty = state.cart[idx].qty + delta;
+      if (newQty <= 0) {
+        state.cart.splice(idx, 1);
+      } else {
+        state.cart[idx].qty = newQty;
+      }
+      renderCart();
+    }
+
+    function selectPaymentMethod(method) {
+      state.selectedPayment = method;
+      document.querySelectorAll('.payment-option').forEach(el => {
+        const input = el.querySelector('input');
+        if (input.value === method) {
+          el.classList.remove('border-purple-500/20', 'bg-plum-950/70');
+          el.classList.add('border-pink-400', 'bg-gradient-to-r', 'from-pink-500/15', 'to-purple-500/15');
+        } else {
+          el.classList.add('border-purple-500/20', 'bg-plum-950/70');
+          el.classList.remove('border-pink-400', 'bg-gradient-to-r', 'from-pink-500/15', 'to-purple-500/15');
+        }
+      });
+      renderCart();
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cart-items-container');
+      const countBadge = document.getElementById('cart-count-badge');
+      const subtotalEl = document.getElementById('cart-subtotal');
+      const feeEl = document.getElementById('cart-fee');
+      const totalEl = document.getElementById('cart-total');
+      const checkoutBtn = document.getElementById('btn-checkout');
+
+      const totalItems = state.cart.reduce((sum, item) => sum + item.qty, 0);
+      countBadge.textContent = `${totalItems} Item`;
+
+      if (state.cart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-5 text-purple-300/50 space-y-1">
+            <i data-lucide="gem" class="w-6 h-6 mx-auto opacity-50"></i>
+            <p class="text-xs">Belum ada paket Diamond/Voucher dipilih</p>
+          </div>
+        `;
+        subtotalEl.textContent = 'Rp 0';
+        feeEl.textContent = 'Rp 0';
+        totalEl.textContent = 'Rp 0';
+        checkoutBtn.disabled = true;
+        lucide.createIcons();
+        return;
+      }
+
+      let subtotal = 0;
+      container.innerHTML = state.cart.map(item => {
+        const p = state.products.find(prod => prod.id === item.productId);
+        subtotal += p.price * item.qty;
+        return `
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-plum-950/90 border border-purple-500/25">
+            <div class="min-w-0 flex-1">
+              <div class="text-[10px] font-semibold text-pink-300">${p.game}</div>
+              <div class="text-xs font-bold text-white truncate">${p.title}</div>
+              <div class="text-[11px] font-mono text-purple-200">${formatRupiah(p.price)}</div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button onclick="updateCartQty(${p.id}, -1)" class="w-6 h-6 rounded-lg bg-plum-900 hover:bg-pink-500/30 border border-purple-500/25 text-xs font-bold text-white">-</button>
+              <span class="w-5 text-center font-mono text-xs">${item.qty}</span>
+              <button onclick="updateCartQty(${p.id}, 1)" class="w-6 h-6 rounded-lg bg-plum-900 hover:bg-pink-500/30 border border-purple-500/25 text-xs font-bold text-white">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const fee = paymentFees[state.selectedPayment] || 1500;
+      const total = subtotal + fee;
+
+      subtotalEl.textContent = formatRupiah(subtotal);
+      feeEl.textContent = formatRupiah(fee);
+      totalEl.textContent = formatRupiah(total);
+      checkoutBtn.disabled = false;
+      lucide.createIcons();
+    }
+
+    // -----------------------------------------------------------------------
+    // 4. MODAL SIMULATION: PAYMENT GATEWAY & PUBLISHER DIAMOND INJECT
+    // -----------------------------------------------------------------------
+    function startTopupSimulation() {
+      if (state.cart.length === 0) return;
+
+      const modal = document.getElementById('checkout-modal');
+      const txId = 'NTM-' + new Date().getFullYear() + '-' + Math.floor(100000 + Math.random() * 900000);
+      const targetDisplay = state.zoneId ? `${state.userId} (${state.zoneId})` : state.userId;
+
+      document.getElementById('modal-tx-id').textContent = `${txId} • Target: ${targetDisplay} • ${state.selectedPayment}`;
+
+      const resultBox = document.getElementById('checkout-result-box');
+      resultBox.classList.add('hidden');
+
+      setStepState(1, 'loading', `Memvalidasi Player ID ${targetDisplay} via Lookup API...`);
+      setStepState(2, 'pending', 'Menunggu pembuatan invoice Payment Gateway...');
+      setStepState(3, 'pending', 'Menunggu antrean inject Diamond ke server publisher...');
+      setStepState(4, 'pending', 'Menunggu penerbitan Receipt ID...');
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      const isOverloaded = state.archMode === 'monolith' && state.concurrentUsers > 2000;
+
+      // Step 1 -> Step 2
+      setTimeout(() => {
+        setStepState(1, 'done', `Akun terverifikasi: NTM_Player#${state.userId.slice(-4)}`);
+        setStepState(2, 'loading', `Mengirim request pembayaran ke ${state.selectedPayment}...`);
+        appendLog('INFO', `[TopUp] ${txId} akun ${targetDisplay} tervalidasi, menghubungi ${state.selectedPayment}...`);
+      }, 650);
+
+      // Step 2 -> Step 3
+      setTimeout(() => {
+        if (isOverloaded) {
+          setStepState(2, 'error', '504 Gateway Timeout — Database & Thread Server Penuh!');
+          setStepState(3, 'error', 'Gagal terhubung ke Server Game Publisher (Inject Aborted).');
+          setStepState(4, 'error', 'Transaksi dibatalkan otomatis (Auto-Refund Triggered).');
+
+          resultBox.className = 'rounded-xl p-4 border border-rose-500/50 bg-rose-950/75 text-xs space-y-1.5';
+          resultBox.innerHTML = `
+            <div class="font-bold text-rose-300 flex items-center gap-1.5">
+              <i data-lucide="x-circle" class="w-4 h-4"></i>
+              <span>Top-Up Gagal: 503 / 504 Server Overload!</span>
+            </div>
+            <p class="text-rose-200/90 leading-relaxed">
+              Lonjakan <strong>${state.concurrentUsers.toLocaleString('id-ID')} gamer bersamaan</strong> membuat server <strong>Monolitik Dasar</strong> mengalami <em>Connection Pool Exhausted</em> sehingga gagal memproses webhook pembayaran & inject Diamond.
+            </p>
+            <p class="text-pink-300 font-semibold pt-1">
+              Solusi: Buka Tab 2 dan aktifkan "Mode 2: Arsitektur Teroptimasi" tanpa mengurangi jumlah gamer!
+            </p>
+          `;
+          resultBox.classList.remove('hidden');
+          appendLog('ERROR', `[TopUp] ${txId} GAGAL (504 Gateway Timeout) pada beban ${state.concurrentUsers} gamer!`);
+          lucide.createIcons();
+          return;
+        }
+
+        const modeNote = state.archMode === 'optimized'
+          ? 'Webhook diterima, event diteruskan ke Kafka Queue.'
+          : 'Webhook pembayaran terverifikasi langsung.';
+        setStepState(2, 'done', `Pembayaran Diterima (HTTP 200 OK). ${modeNote}`);
+        setStepState(3, 'loading', 'Mengirim perintah Top-Up ke Direct Game Publisher API...');
+      }, 1450);
+
+      // Step 3 -> Step 4
+      setTimeout(() => {
+        if (isOverloaded) return;
+
+        setStepState(3, 'done', 'Diamond/UC/VP berhasil di-inject ke akun game tujuan!');
+        setStepState(4, 'loading', 'Mencatat ledger transaksi & membuat Receipt ID...');
+      }, 2250);
+
+      // Step 4 -> Final Success
+      setTimeout(() => {
+        if (isOverloaded) return;
+
+        const receiptId = 'PUB-RCPT-' + Math.floor(10000000 + Math.random() * 90000000);
+        setStepState(4, 'done', `Selesai! Receipt ID Publisher: ${receiptId}`);
+
+        state.cart = [];
+        renderCart();
+
+        resultBox.className = 'rounded-xl p-4 border border-emerald-500/50 bg-emerald-950/60 text-xs space-y-1.5';
+        resultBox.innerHTML = `
+          <div class="font-bold text-emerald-300 flex items-center gap-1.5">
+            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+            <span>Top-Up Diamond Berhasil Masuk ke Akun Game!</span>
+          </div>
+          <p class="text-emerald-200/90 leading-relaxed">
+            Invoice <strong>${txId}</strong> telah lunas dan Diamond telah dikirim ke ID <strong>${targetDisplay}</strong> dengan kode bukti publisher <span class="font-mono text-pink-300">${receiptId}</span>.
+          </p>
+        `;
+        resultBox.classList.remove('hidden');
+        appendLog('SUCCESS', `[PublisherAPI] ${txId} -> Diamond masuk ke ${targetDisplay} (${receiptId}) dalam ${state.metrics.latency}ms.`);
+        lucide.createIcons();
+      }, 2950);
+    }
+
+    function setStepState(stepNum, status, descText) {
+      const box = document.getElementById(`step-${stepNum}`);
+      const icon = document.getElementById(`step-${stepNum}-icon`);
+      const desc = document.getElementById(`step-${stepNum}-desc`);
+
+      desc.textContent = descText;
+      box.classList.remove('opacity-50', 'border-purple-500/15', 'border-purple-500/25', 'border-pink-400/50', 'border-emerald-500/50', 'border-rose-500/50');
+
+      if (status === 'pending') {
+        box.classList.add('opacity-50', 'border-purple-500/15');
+        icon.innerHTML = '<i data-lucide="circle" class="w-4 h-4 text-purple-400/50"></i>';
+      } else if (status === 'loading') {
+        box.classList.add('border-pink-400/50');
+        icon.innerHTML = '<i data-lucide="loader-2" class="w-4 h-4 text-pink-400 animate-spin"></i>';
+      } else if (status === 'done') {
+        box.classList.add('border-emerald-500/50');
+        icon.innerHTML = '<i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>';
+      } else if (status === 'error') {
+        box.classList.add('border-rose-500/50');
+        icon.innerHTML = '<i data-lucide="x-circle" class="w-4 h-4 text-rose-400"></i>';
+      }
+      lucide.createIcons();
+    }
+
+    function closeCheckoutModal() {
+      const modal = document.getElementById('checkout-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openCodeModal() {
+      const modal = document.getElementById('code-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeCodeModal() {
+      const modal = document.getElementById('code-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. TAB 2: SCALABILITY & TRAFFIC SPIKE ENGINE
+    // -----------------------------------------------------------------------
+    function updateTraffic(val) {
+      state.concurrentUsers = parseInt(val, 10);
+      document.getElementById('traffic-slider').value = state.concurrentUsers;
+      document.getElementById('user-count-display').textContent = `${state.concurrentUsers.toLocaleString('id-ID')} Gamer`;
+      document.getElementById('global-users-badge').textContent = `${state.concurrentUsers.toLocaleString('id-ID')} Gamer`;
+
+      highlightPresetButtons();
+      recalculateMetrics();
+    }
+
+    function setTrafficPreset(val) {
+      updateTraffic(val);
+      appendLog('WARN', `[Traffic Simulator] Beban lonjakan diubah menjadi ${val.toLocaleString('id-ID')} gamer bersamaan.`);
+    }
+
+    function highlightPresetButtons() {
+      const presets = [250, 2500, 12500];
+      presets.forEach(p => {
+        const btn = document.getElementById(`preset-${p}`);
+        if (Math.abs(state.concurrentUsers - p) < 400) {
+          btn.classList.remove('border-purple-500/20', 'bg-plum-950/70', 'text-purple-100');
+          btn.classList.add('border-pink-400', 'bg-gradient-to-br', 'from-pink-500/20', 'to-purple-500/20', 'text-white');
+        } else {
+          btn.classList.add('border-purple-500/20', 'bg-plum-950/70', 'text-purple-100');
+          btn.classList.remove('border-pink-400', 'bg-gradient-to-br', 'from-pink-500/20', 'to-purple-500/20', 'text-white');
+        }
+      });
+    }
+
+    function setArchitectureMode(mode) {
+      state.archMode = mode;
+
+      const monoBtn = document.getElementById('mode-monolith-btn');
+      const optBtn = document.getElementById('mode-optimized-btn');
+      const stackPills = document.getElementById('active-stack-pills');
+      const globalArchBadge = document.getElementById('global-arch-badge');
+
+      if (mode === 'monolith') {
+        monoBtn.className = 'p-3.5 rounded-xl border-2 border-pink-400 bg-gradient-to-br from-pink-500/15 to-purple-500/15 text-left transition-all space-y-1.5';
+        monoBtn.querySelector('span:last-child').className = 'w-2.5 h-2.5 rounded-full bg-pink-400';
+
+        optBtn.className = 'p-3.5 rounded-xl border-2 border-purple-500/20 bg-plum-950/70 hover:border-purple-400/40 text-left transition-all space-y-1.5';
+        optBtn.querySelector('span:last-child').className = 'w-2.5 h-2.5 rounded-full bg-purple-700';
+
+        globalArchBadge.textContent = 'Monolitik Dasar';
+        stackPills.innerHTML = `
+          <span class="px-2.5 py-1 rounded-md bg-plum-950 border border-purple-500/25 text-[11px] font-mono text-purple-200">Single Node Server</span>
+          <span class="px-2.5 py-1 rounded-md bg-plum-950 border border-purple-500/25 text-[11px] font-mono text-purple-200">Direct Synchronous API</span>
+          <span class="px-2.5 py-1 rounded-md bg-rose-500/15 text-[11px] font-mono text-rose-300">No Cache • No Queue</span>
+        `;
+        appendLog('WARN', '[Cluster] Beralih ke Mode 1: Monolitik Dasar (Single Instance).');
+      } else {
+        optBtn.className = 'p-3.5 rounded-xl border-2 border-emerald-400 bg-emerald-950/35 text-left transition-all space-y-1.5';
+        optBtn.querySelector('span:last-child').className = 'w-2.5 h-2.5 rounded-full bg-emerald-400';
+
+        monoBtn.className = 'p-3.5 rounded-xl border-2 border-purple-500/20 bg-plum-950/70 hover:border-purple-400/40 text-left transition-all space-y-1.5';
+        monoBtn.querySelector('span:last-child').className = 'w-2.5 h-2.5 rounded-full bg-purple-700';
+
+        globalArchBadge.textContent = 'Teroptimasi (High Availability)';
+        stackPills.innerHTML = `
+          <span class="px-2.5 py-1 rounded-md bg-emerald-500/15 text-[11px] font-mono text-emerald-300">Load Balancer + Auto-Scaling</span>
+          <span class="px-2.5 py-1 rounded-md bg-pink-500/15 text-[11px] font-mono text-pink-200">Redis Cache (89% Hit)</span>
+          <span class="px-2.5 py-1 rounded-md bg-purple-500/20 text-[11px] font-mono text-purple-200">Kafka Inject Queue</span>
+        `;
+        appendLog('SUCCESS', '[Cluster] Mengaktifkan Load Balancer, Auto-Scaling, Redis Cache & Kafka Queue!');
+      }
+
+      recalculateMetrics();
+    }
+
+    function recalculateMetrics() {
+      const u = state.concurrentUsers;
+      const isMono = state.archMode === 'monolith';
+
+      let cpu, db, latency, successRate, errorRate, cacheHit, activeNodes;
+
+      if (isMono) {
+        activeNodes = 1;
+        cacheHit = 0;
+
+        if (u <= 600) {
+          cpu = Math.min(48, Math.round(12 + u * 0.055));
+          db = Math.min(52, Math.round(14 + u * 0.06));
+          latency = Math.round(48 + u * 0.22);
+          successRate = 100.0;
+        } else if (u <= 2500) {
+          cpu = Math.min(98, Math.round(48 + (u - 600) * 0.026));
+          db = Math.min(100, Math.round(52 + (u - 600) * 0.025));
+          latency = Math.round(180 + (u - 600) * 1.15);
+          successRate = Math.max(64.0, +(100 - (u - 600) * 0.018).toFixed(1));
+        } else {
+          cpu = 100;
+          db = 100;
+          latency = Math.min(9600, Math.round(2365 + (u - 2500) * 0.58));
+          successRate = Math.max(15.2, +(64 - (u - 2500) * 0.0039).toFixed(1));
+        }
+      } else {
+        activeNodes = u < 1500 ? 2 : u < 7000 ? 4 : 6;
+        cacheHit = u < 500 ? 80 : 89;
+
+        cpu = Math.min(66, Math.round(15 + (u / activeNodes) * 0.022));
+        db = Math.min(52, Math.round(12 + u * 0.0026));
+        latency = Math.min(138, Math.round(40 + u * 0.0065));
+        successRate = u > 12000 ? 99.8 : 99.9;
+      }
+
+      errorRate = +(100 - successRate).toFixed(1);
+      state.metrics = { cpu, db, latency, successRate, errorRate, cacheHit, activeNodes };
+      updateDashboardUI();
+    }
+
+    function updateDashboardUI() {
+      const m = state.metrics;
+      const isCritical = m.successRate < 75;
+      const isWarning = m.successRate >= 75 && m.successRate < 98;
+
+      document.getElementById('metric-cpu').textContent = `${m.cpu}%`;
+      document.getElementById('metric-nodes').textContent = `${m.activeNodes} Node Aktif`;
+
+      document.getElementById('metric-db').textContent = `${m.db}%`;
+      document.getElementById('metric-cache-hit').textContent = `Redis Hit: ${m.cacheHit}%`;
+
+      document.getElementById('metric-latency').textContent = `${m.latency.toLocaleString('id-ID')} ms`;
+      const latStatus = document.getElementById('metric-latency-status');
+      if (m.latency < 200) {
+        latStatus.textContent = 'Instan (<1 dtk)';
+        latStatus.className = 'text-[11px] font-mono text-emerald-400';
+      } else if (m.latency < 1500) {
+        latStatus.textContent = 'Antrean Melambat';
+        latStatus.className = 'text-[11px] font-mono text-amber-400';
+      } else {
+        latStatus.textContent = 'Gateway Timeout';
+        latStatus.className = 'text-[11px] font-mono text-rose-400';
+      }
+
+      document.getElementById('metric-success').textContent = `${m.successRate.toFixed(1)}%`;
+      document.getElementById('metric-error').textContent = `Error 503/504: ${m.errorRate.toFixed(1)}%`;
+
+      setBarStyle('bar-cpu', m.cpu, m.cpu > 85 ? 'rose' : m.cpu > 65 ? 'amber' : 'emerald');
+      setBarStyle('bar-db', m.db, m.db > 85 ? 'rose' : m.db > 65 ? 'amber' : 'emerald');
+      const latPct = Math.min(100, Math.round((m.latency / 5000) * 100));
+      setBarStyle('bar-latency', Math.max(6, latPct), m.latency > 1500 ? 'rose' : m.latency > 300 ? 'amber' : 'emerald');
+      setBarStyle('bar-success', m.successRate, isCritical ? 'rose' : isWarning ? 'amber' : 'emerald');
+
+      document.getElementById('metric-success').className = `text-2xl font-mono font-bold ${
+        isCritical ? 'text-rose-400' : isWarning ? 'text-amber-400' : 'text-emerald-400'
+      }`;
+
+      const globalDot = document.getElementById('global-status-dot');
+      const globalText = document.getElementById('global-status-text');
+      const tabBadge = document.getElementById('tab-alert-badge');
+      const storefrontBanner = document.getElementById('storefront-overload-banner');
+
+      if (isCritical) {
+        globalDot.className = 'w-2.5 h-2.5 rounded-full bg-rose-500 animate-ping';
+        globalText.textContent = 'CRASH / OVERLOAD (503/504)';
+        globalText.className = 'font-bold text-rose-400';
+        tabBadge.classList.remove('hidden');
+        storefrontBanner.classList.remove('hidden');
+      } else if (isWarning) {
+        globalDot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse';
+        globalText.textContent = 'DEGRADED • BOTTLENECK';
+        globalText.className = 'font-bold text-amber-400';
+        tabBadge.classList.remove('hidden');
+        storefrontBanner.classList.remove('hidden');
+      } else {
+        globalDot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse';
+        globalText.textContent = 'ONLINE • OPTIMAL';
+        globalText.className = 'font-bold text-emerald-400';
+        tabBadge.classList.add('hidden');
+        storefrontBanner.classList.add('hidden');
+      }
+
+      updateDiagnosisPanel(isCritical, isWarning);
+    }
+
+    function setBarStyle(id, pct, color) {
+      const el = document.getElementById(id);
+      el.style.width = `${pct}%`;
+      el.className = `h-2 rounded-full transition-all duration-300 bg-${color}-500`;
+    }
+
+    function updateDiagnosisPanel(isCritical, isWarning) {
+      const panel = document.getElementById('diagnosis-panel');
+      const badge = document.getElementById('diag-badge');
+      const title = document.getElementById('diag-title');
+      const desc = document.getElementById('diag-desc');
+      const honestBox = document.getElementById('honest-eval-box');
+      const breakdown = document.getElementById('behavior-breakdown');
+
+      if (state.archMode === 'optimized') {
+        panel.className = 'rounded-2xl border border-emerald-500/40 bg-emerald-950/25 p-5 transition-all';
+        badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300';
+        badge.textContent = 'HIGH AVAILABILITY AKTIF';
+        title.textContent = `Melayani ${state.concurrentUsers.toLocaleString('id-ID')} Gamer Bersamaan Tanpa Mengurangi Pengguna`;
+        desc.innerHTML = `
+          <strong>Load Balancer</strong> mendistribusikan trafik ke <strong>${state.metrics.activeNodes} Node Auto-Scaling</strong>, <strong>Redis Cache</strong> menahan <strong>${state.metrics.cacheHit}%</strong> query katalog & lookup ID, dan <strong>Kafka Message Queue</strong> mengantrekan perintah <em>inject</em> Diamond sehingga <em>database</em> tetap aman di beban <strong>${state.metrics.db}%</strong>.
+        `;
+        honestBox.classList.remove('hidden');
+
+        breakdown.innerHTML = `
+          <div class="p-2.5 rounded-xl bg-plum-950/85 border border-emerald-500/25">
+            <div class="font-semibold text-emerald-300">1. Tanpa Membatasi Gamer</div>
+            <p class="text-purple-200/75 mt-0.5">Seluruh ${state.concurrentUsers.toLocaleString('id-ID')} gamer tetap bisa akses bersamaan saat event skin.</p>
+          </div>
+          <div class="p-2.5 rounded-xl bg-plum-950/85 border border-pink-400/25">
+            <div class="font-semibold text-pink-300">2. Redis Cache Katalog & UID</div>
+            <p class="text-purple-200/75 mt-0.5">Query baca harga Diamond & cek nickname langsung dilayani dari RAM (&lt;5ms).</p>
+          </div>
+          <div class="p-2.5 rounded-xl bg-plum-950/85 border border-purple-400/25">
+            <div class="font-semibold text-purple-300">3. Kafka Async Inject Queue</div>
+            <p class="text-purple-200/75 mt-0.5">Meredam lonjakan perintah top-up ke server publisher game agar tidak timeout.</p>
+          </div>
+        `;
+      } else if (isCritical) {
+        panel.className = 'rounded-2xl border border-rose-500/50 bg-rose-950/35 p-5 transition-all';
+        badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-500/25 text-rose-300 animate-pulse';
+        badge.textContent = 'CRASH • ERROR 503 / 504';
+        title.textContent = `Server Tunggal Kolaps Menghadapi ${state.concurrentUsers.toLocaleString('id-ID')} Gamer Event Skin!`;
+        desc.innerHTML = `
+          Terjadi <strong>Database Pool Exhausted</strong> dan <strong>Synchronous API Blocking</strong> ke server publisher game. Sebanyak <strong>${state.metrics.errorRate}%</strong> transaksi top-up gagal dengan status 503/504. Aktifkan <strong>Mode 2: Arsitektur Teroptimasi</strong> untuk menyelesaikannya!
+        `;
+        honestBox.classList.add('hidden');
+
+        breakdown.innerHTML = `
+          <div class="p-2.5 rounded-xl bg-rose-950/60 border border-rose-500/30">
+            <div class="font-semibold text-rose-300">• Single Point of Failure</div>
+            <p class="text-rose-200/80 mt-0.5">Hanya 1 server monolitik yang menanggung seluruh koneksi HTTP gamer.</p>
+          </div>
+          <div class="p-2.5 rounded-xl bg-rose-950/60 border border-rose-500/30">
+            <div class="font-semibold text-rose-300">• Publisher API Thread Blocking</div>
+            <p class="text-rose-200/80 mt-0.5">Worker habis menunggu balasan inject Diamond dari server game.</p>
+          </div>
+          <div class="p-2.5 rounded-xl bg-rose-950/60 border border-rose-500/30">
+            <div class="font-semibold text-rose-300">• Database Connection Full</div>
+            <p class="text-rose-200/80 mt-0.5">Query katalog & insert invoice bertabrakan tanpa caching layer.</p>
+          </div>
+        `;
+      } else if (isWarning) {
+        panel.className = 'rounded-2xl border border-amber-500/50 bg-amber-950/25 p-5 transition-all';
+        badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300';
+        badge.textContent = 'BOTTLENECK • LATENCY TINGGI';
+        title.textContent = 'Pengiriman Diamond Melambat & Sebagian Transaksi Timeout';
+        desc.innerHTML = `
+          Pada ${state.concurrentUsers.toLocaleString('id-ID')} gamer bersamaan, server tunggal mulai kehabisan <em>worker thread</em>. Latency naik ke <strong>${state.metrics.latency} ms</strong> dan <strong>${state.metrics.errorRate}%</strong> pesanan gagal diproses tepat waktu.
+        `;
+        honestBox.classList.add('hidden');
+
+        breakdown.innerHTML = `
+          <div class="p-2.5 rounded-xl bg-amber-950/40 border border-amber-500/30">
+            <div class="font-semibold text-amber-300">• Antrean Thread Menumpuk</div>
+            <p class="text-purple-100/80 mt-0.5">Request baru harus menunggu proses webhook & inject selesai.</p>
+          </div>
+          <div class="p-2.5 rounded-xl bg-plum-950/85 border border-purple-500/25">
+            <div class="font-semibold text-purple-200">• Belum Ada Redis Cache</div>
+            <p class="text-purple-200/70 mt-0.5">Katalog harga game di-query berulang kali langsung ke database.</p>
+          </div>
+        `;
+      } else {
+        panel.className = 'rounded-2xl border border-emerald-500/35 bg-emerald-950/20 p-5 transition-all';
+        badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300';
+        badge.textContent = 'SISTEM NORMAL & STABIL';
+        title.textContent = 'Kapasitas Server Mencukupi Trafik Top-Up Saat Ini';
+        desc.innerHTML = `
+          Pada trafik normal (${state.concurrentUsers} gamer), server monolitik masih sanggup memproses lookup ID, pembayaran, dan inject Diamond secara sinkron. Naikkan beban ke <strong>2.500</strong> atau <strong>12.500+ Gamer</strong> untuk menguji ketahanan sistem!
+        `;
+        honestBox.classList.add('hidden');
+
+        breakdown.innerHTML = `
+          <div class="p-2.5 rounded-xl bg-plum-950/85 border border-purple-500/25">
+            <div class="font-semibold text-white">• Beban Normal (250 Gamer)</div>
+            <p class="text-purple-200/75 mt-0.5">CPU (${state.metrics.cpu}%) dan Database (${state.metrics.db}%) berada pada level aman.</p>
+          </div>
+          <div class="p-2.5 rounded-xl bg-plum-950/85 border border-pink-400/25">
+            <div class="font-semibold text-pink-300">• Simulasi Event Skin</div>
+            <p class="text-purple-200/75 mt-0.5">Klik tombol <strong>Event Skin Ekstrem (12.500+ Gamer)</strong> untuk mensimulasikan crash.</p>
+          </div>
+        `;
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 6. LIVE TERMINAL LOG GENERATOR
+    // -----------------------------------------------------------------------
+    function appendLog(level, message) {
+      const terminal = document.getElementById('terminal-logs');
+      if (!terminal) return;
+
+      const colorMap = {
+        INFO: 'text-pink-300',
+        SUCCESS: 'text-emerald-400',
+        WARN: 'text-amber-400',
+        ERROR: 'text-rose-400 font-semibold'
+      };
+
+      const line = document.createElement('div');
+      line.className = 'leading-relaxed';
+      line.innerHTML = `<span class="text-purple-500/60">[${getTimestamp()}]</span> <span class="${colorMap[level] || 'text-purple-200'}">[${level}]</span> <span class="text-purple-100/90">${message}</span>`;
+
+      terminal.appendChild(line);
+      if (terminal.children.length > 45) {
+        terminal.removeChild(terminal.firstChild);
+      }
+      terminal.scrollTop = terminal.scrollHeight;
+    }
+
+    function clearLogs() {
+      document.getElementById('terminal-logs').innerHTML = '';
+      appendLog('INFO', 'Log terminal dibersihkan. Memantau cluster NaTiMel TopUp...');
+    }
+
+    setInterval(() => {
+      const u = state.concurrentUsers;
+      const isMono = state.archMode === 'monolith';
+
+      if (isMono && u > 2500) {
+        const errors = [
+          `HTTP 503 Service Unavailable — Worker thread penuh (${u} gamer/detik)`,
+          `ERROR: PgBouncer / DB Connection Pool Exhausted pada table 'topup_orders'!`,
+          `HTTP 504 Gateway Timeout saat memanggil Moonton/Riot Direct Inject API (${state.metrics.latency}ms)`,
+          `CRITICAL: CPU 100% pada monolith-node-01 — Transaksi antre & gagal!`
+        ];
+        appendLog('ERROR', errors[Math.floor(Math.random() * errors.length)]);
+      } else if (isMono && u > 600) {
+        appendLog('WARN', `Slow query katalog game (${state.metrics.latency}ms) — Disarankan mengaktifkan Redis Cache.`);
+      } else if (!isMono && u >= 2500) {
+        const msgs = [
+          `[LoadBalancer] Membagi ${u} gamer aktif ke ${state.metrics.activeNodes} pods auto-scaling.`,
+          `[RedisCache] CACHE HIT (${state.metrics.cacheHit}%) untuk katalog MLBB/FF/Valorant & Lookup UID (3ms).`,
+          `[KafkaWorker] Topic 'game.diamond.inject' memproses antrean top-up tanpa error (Success: ${state.metrics.successRate}%).`
+        ];
+        appendLog('SUCCESS', msgs[Math.floor(Math.random() * msgs.length)]);
+      } else {
+        appendLog('INFO', `Cluster OK • Active Gamers: ${u} • Inject Latency: ${state.metrics.latency}ms • Success: ${state.metrics.successRate}%`);
+      }
+    }, 2400);
+
+    // -----------------------------------------------------------------------
+    // 7. TAB 3: INTERACTIVE ARCHITECTURE INSPECTOR
+    // -----------------------------------------------------------------------
+    function selectArchNode(nodeKey) {
+      const data = archDetails[nodeKey];
+      if (!data) return;
+
+      document.getElementById('arch-detail-tag').textContent = data.tag;
+      document.getElementById('arch-detail-title').textContent = data.title;
+      document.getElementById('arch-detail-role').textContent = data.role;
+      document.getElementById('arch-detail-problem').textContent = data.problem;
+      document.getElementById('arch-detail-tech').textContent = data.tech;
+
+      document.querySelectorAll('.arch-card').forEach(card => {
+        card.classList.remove('border-2', 'border-pink-400', 'animate-pulse-glow');
+        card.classList.add('border', 'border-purple-500/30');
+      });
+
+      const target = document.getElementById(`arch-node-${nodeKey}`);
+      if (target) {
+        target.classList.remove('border', 'border-purple-500/30');
+        target.classList.add('border-2', 'border-pink-400', 'animate-pulse-glow');
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 8. INITIALIZATION
+    // -----------------------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      renderGameFilters();
+      renderProducts();
+      renderCart();
+      updatePlayerPreview();
+      recalculateMetrics();
+      selectArchNode('gamer');
+      appendLog('INFO', 'NaTiMel TopUp Enterprise Simulator (Tim Naya • Tiara • Amel) siap didemokan.');
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
